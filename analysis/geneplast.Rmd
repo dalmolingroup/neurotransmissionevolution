@@ -107,6 +107,7 @@ root_names <- string_eukaryotes %>%
   summarise(
      diverging_rank = n_distinct(clade_name) > 1
     ,clade_name     = ifelse(diverging_rank, paste0(clade_name, " (", n,")", collapse = "; "), clade_name)
+    ,counts         = paste0(n, collapse = "; ")
   ) %>%
   
   # Removing diverging ranks after the first one
@@ -119,7 +120,7 @@ root_names <- string_eukaryotes %>%
   
   # Choosing name
   group_by(root) %>%
-  summarise(clade_name = first(clade_name, order_by = clade_depth)) %>%
+  summarise(clade_name = first(clade_name, order_by = clade_depth), counts = first(counts, order_by = clade_depth)) %>%
   write_tsv("temp/temp_geneplast_clade_names.tsv")
 ```
 
