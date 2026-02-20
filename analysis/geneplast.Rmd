@@ -85,6 +85,11 @@ string_eukaryotes %>%
   arrange(root, lineage_txt) %>%
   write_tsv("temp/species_lineage.txt")
 
+string_eukaryotes <- string_eukaryotes |>
+  mutate(
+    lineage_txt = paste0(lineage_txt, "; ", ncbi_name)
+  )
+
 # The following chain of dplyr verbs
 # is responsible for figuring out the best clade names
 root_names <- string_eukaryotes %>%
